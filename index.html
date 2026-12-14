@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MCO RZ Oil V5.5 GPS AutoMap - ប្រព័ន្ធគ្រប់គ្រងដេប៉ូ មុខទំនិញ បំណុល និងផែនការចុះជួប</title>
+  <title>MCO RZ Oil V5.2 - ប្រព័ន្ធគ្រប់គ្រងដេប៉ូ មុខទំនិញ បំណុល និងផែនការចុះជួប</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -143,34 +143,6 @@
     }
     body.theme-warm .mobile-tab-active {
       color: #d97706 !important;
-    }
-
-    /* MCO V5.3 - refined dark workspace and assistant */
-    :root { color-scheme: light; }
-    body.theme-dark { color-scheme: dark; background: #080e1b !important; }
-    body.theme-dark aside { background: linear-gradient(180deg,#101a2d 0%,#0b1322 100%) !important; border-color:#223047 !important; }
-    body.theme-dark header { background:rgba(15,23,42,.94) !important; backdrop-filter:blur(14px); border-color:#26364d !important; }
-    body.theme-dark main { background:radial-gradient(ellipse at top left,rgba(30,64,175,.10),transparent 42%),#080e1b !important; }
-    body.theme-dark .rounded-xl, body.theme-dark .rounded-2xl { box-shadow:0 8px 24px rgba(0,0,0,.14); }
-    body.theme-dark .shadow-xs, body.theme-dark .shadow-sm { box-shadow:0 8px 24px rgba(0,0,0,.18) !important; }
-    body.theme-dark .text-blue-700, body.theme-dark .text-blue-600 { color:#93c5fd !important; }
-    body.theme-dark .text-emerald-700 { color:#6ee7b7 !important; }
-    body.theme-dark .text-rose-700 { color:#fda4af !important; }
-    body.theme-dark .text-amber-700 { color:#fcd34d !important; }
-    body.theme-dark .hover\:bg-slate-50:hover, body.theme-dark .hover\:bg-slate-100:hover { background:#1e293b !important; }
-    body.theme-dark .bg-white\/90 { background:rgba(17,24,39,.92) !important; }
-    .assistant-gradient { background:linear-gradient(135deg,#172554 0%,#1d4ed8 55%,#0f766e 100%); }
-    .assistant-bubble { border:1px solid rgba(148,163,184,.22); border-radius:16px; padding:12px 14px; line-height:1.65; }
-    .assistant-bubble .assistant-message-text { white-space:pre-line; }
-    .assistant-chip { border:1px solid #cbd5e1; border-radius:999px; padding:7px 11px; font-size:12px; transition:.2s; }
-    .assistant-chip:hover { border-color:#3b82f6; background:rgba(59,130,246,.08); }
-    body.theme-dark .assistant-chip { border-color:#334155; color:#cbd5e1; }
-    body.theme-dark .assistant-chip:hover { background:rgba(59,130,246,.16); border-color:#60a5fa; }
-    .assistant-scroll { max-height:420px; overflow-y:auto; }
-    @media(max-width:767px) {
-      body.theme-dark main { padding:12px !important; }
-      body.theme-dark .assistant-scroll { max-height:48vh; }
-      .assistant-chip { white-space:normal; text-align:left; }
     }
 
     @media print {
@@ -378,11 +350,6 @@
           <button onclick="switchTab('visits')" id="nav-visits" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition">
             <i data-lucide="calendar-check" class="w-4 h-4"></i>
             <span>ផែនការចុះជួប (Visit Plan)</span>
-          </button>
-          <button onclick="switchTab('assistant')" id="nav-assistant" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>AI Business Assistant</span>
-            <span class="ml-auto text-[9px] px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold">NEW</span>
           </button>
         </nav>
       </div>
@@ -814,70 +781,12 @@
           </div>
         </section>
 
-        <!-- TAB 6: AI BUSINESS ASSISTANT -->
-        <section id="tab-assistant" class="hidden space-y-5">
-          <div class="assistant-gradient rounded-2xl p-5 sm:p-7 text-white shadow-lg relative overflow-hidden">
-            <div class="absolute -right-8 -top-10 opacity-10"><i data-lucide="brain-circuit" class="w-48 h-48"></i></div>
-            <div class="relative z-10 max-w-3xl">
-              <div class="flex items-center gap-2 text-blue-100 text-xs font-semibold mb-3"><i data-lucide="sparkles" class="w-4 h-4"></i> MCO INTELLIGENCE</div>
-              <h3 class="text-2xl sm:text-3xl font-bold mb-2">AI Business Assistant</h3>
-              <p class="text-sm text-blue-100 max-w-2xl">ជំនួយការវិភាគអាជីវកម្ម RZ Oil ដោយប្រើទិន្នន័យដេប៉ូ ការកម្ម៉ង់ បំណុល និងការចុះជួបក្នុងប្រព័ន្ធនេះ។</p>
-              <div class="flex flex-wrap gap-2 mt-5">
-                <span class="text-[11px] bg-white/15 border border-white/20 rounded-full px-3 py-1">Sales insights</span>
-                <span class="text-[11px] bg-white/15 border border-white/20 rounded-full px-3 py-1">Credit monitoring</span>
-                <span class="text-[11px] bg-white/15 border border-white/20 rounded-full px-3 py-1">Dealer growth</span>
-                <span class="text-[11px] bg-white/15 border border-white/20 rounded-full px-3 py-1">Visit planning</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
-            <div class="bg-white rounded-xl border border-slate-200/80 p-4"><p class="text-xs text-slate-500">ការលក់សរុប</p><p id="ai-sales-total" class="text-xl font-bold mt-1">$0.00</p><p class="text-[10px] text-slate-400 mt-1">តាម Orders ដែលមាន</p></div>
-            <div class="bg-white rounded-xl border border-slate-200/80 p-4"><p class="text-xs text-slate-500">បំណុលនៅសល់</p><p id="ai-due-total" class="text-xl font-bold text-rose-600 mt-1">$0.00</p><p class="text-[10px] text-slate-400 mt-1">ត្រូវតាមដានការទូទាត់</p></div>
-            <div class="bg-white rounded-xl border border-slate-200/80 p-4"><p class="text-xs text-slate-500">អតិថិជន/ដេប៉ូ</p><p id="ai-dealer-total" class="text-xl font-bold mt-1">0</p><p class="text-[10px] text-slate-400 mt-1">ក្នុង Master Data</p></div>
-            <div class="bg-white rounded-xl border border-slate-200/80 p-4"><p class="text-xs text-slate-500">ការចុះជួប</p><p id="ai-visit-total" class="text-xl font-bold mt-1">0</p><p class="text-[10px] text-slate-400 mt-1">កំណត់ត្រាសរុប</p></div>
-          </div>
-
-          <div class="grid grid-cols-1 xl:grid-cols-5 gap-4">
-            <div class="xl:col-span-3 bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-              <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-3">
-                <div><h4 class="font-bold text-slate-900">សួរជំនួយការអាជីវកម្ម</h4><p class="text-xs text-slate-500 mt-1">សួរជាភាសាខ្មែរ ឬ English</p></div>
-                <button onclick="refreshAIInsights()" class="text-xs text-blue-600 font-semibold flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> វិភាគឡើងវិញ</button>
-              </div>
-              <div id="ai-chat-messages" class="assistant-scroll p-4 sm:p-5 space-y-3" aria-live="polite">
-                <div class="assistant-bubble bg-slate-50 text-sm"><div class="font-bold text-blue-700 text-xs mb-1">MCO Assistant</div>សួស្តី! ខ្ញុំអាចជួយសង្ខេបការលក់ វិភាគបំណុល រកដេប៉ូដែលគួរតាមដាន និងណែនាំផែនការចុះជួប។ សូមជ្រើសរើសសំណួរខាងក្រោម ឬវាយសំណួររបស់អ្នក។</div>
-              </div>
-              <div class="px-4 pb-3 flex flex-wrap gap-2">
-                <button class="assistant-chip" onclick="askMCOAssistant('សូមសង្ខេបការលក់ និងស្ថានភាពបំណុល')">សង្ខេបការលក់ និងបំណុល</button>
-                <button class="assistant-chip" onclick="askMCOAssistant('តើដេប៉ូណាខ្លះមានបំណុលខ្ពស់?')">ដេប៉ូមានបំណុលខ្ពស់</button>
-                <button class="assistant-chip" onclick="askMCOAssistant('ជួយណែនាំផែនការចុះជួបអតិថិជន')">ផែនការចុះជួប</button>
-                <button class="assistant-chip" onclick="askMCOAssistant('ផ្តល់យោបល់បង្កើនការលក់')">យោបល់បង្កើនការលក់</button>
-              </div>
-              <form onsubmit="sendMCOAssistantMessage(event)" class="p-3 sm:p-4 border-t border-slate-100 flex gap-2">
-                <input id="ai-chat-input" class="flex-1 min-w-0 border border-slate-300 rounded-xl px-3 py-3 text-sm" placeholder="វាយសំណួររបស់អ្នក..." autocomplete="off" />
-                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-4 flex items-center gap-2 text-sm font-semibold"><i data-lucide="send" class="w-4 h-4"></i><span class="hidden sm:inline">ផ្ញើ</span></button>
-              </form>
-            </div>
-            <div class="xl:col-span-2 space-y-4">
-              <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5">
-                <div class="flex items-center gap-2 mb-3"><i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i><h4 class="font-bold text-slate-900">Business Insights</h4></div>
-                <div id="ai-insights-list" class="space-y-3 text-sm"><p class="text-slate-500">កំពុងរៀបចំការវិភាគ...</p></div>
-              </div>
-              <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5">
-                <div class="flex items-center gap-2 mb-3"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i><h4 class="font-bold text-slate-900">សុវត្ថិភាព និងការតភ្ជាប់</h4></div>
-                <p class="text-xs text-slate-500 leading-6">កំណែនេះប្រើការវិភាគក្នុងកម្មវិធីពីទិន្នន័យបច្ចុប្បន្ន ដោយមិនផ្ញើទិន្នន័យទៅសេវា AI ខាងក្រៅទេ។ ប្រសិនបើចង់ប្រើ AI ពិតប្រាកដ (LLM) ត្រូវភ្ជាប់ Backend/API Key ដោយរក្សា Key នៅ Server មិនដាក់ក្នុង HTML។</p>
-                <div class="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 text-emerald-700 px-2.5 py-1.5 text-[11px] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Local analysis ready</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
       </main>
     </div>
   </div>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-1.5 z-40 gap-0">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-1.5 z-40">
     <button onclick="switchTab('dashboard')" id="mnav-dashboard" class="mobile-nav mobile-tab-active flex flex-col items-center gap-0.5 text-[10px] text-slate-500 px-2 py-1">
       <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
       <span>Dashboard</span>
@@ -897,10 +806,6 @@
     <button onclick="switchTab('visits')" id="mnav-visits" class="mobile-nav flex flex-col items-center gap-0.5 text-[10px] text-slate-500 px-2 py-1">
       <i data-lucide="calendar-check" class="w-4 h-4"></i>
       <span>ចុះជួប</span>
-    </button>
-    <button onclick="switchTab('assistant')" id="mnav-assistant" class="mobile-nav flex flex-col items-center gap-0.5 text-[10px] text-slate-500 px-2 py-1">
-      <i data-lucide="sparkles" class="w-4 h-4"></i>
-      <span>AI</span>
     </button>
   </nav>
 
@@ -1438,6 +1343,56 @@
     let orderCart = [];
     let volChartInstance = null;
 
+    function normalizeOrderDate(val) {
+      if (!val) return '';
+      if (val instanceof Date && !isNaN(val)) {
+        const y = val.getFullYear();
+        const m = String(val.getMonth() + 1).padStart(2, '0');
+        const d = String(val.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      if (/^[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}/.test(s)) {
+        const parsed = new Date(s);
+        if (!isNaN(parsed)) {
+          const y = parsed.getFullYear();
+          const m = String(parsed.getMonth() + 1).padStart(2, '0');
+          const d = String(parsed.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
+        }
+      }
+      return s.slice(0, 10);
+    }
+
+    function getOrderDedupeKey(o) {
+      const normDate = normalizeOrderDate(o.date);
+      const dealer = String(o.dealerName || '').trim().toLowerCase();
+      const amount = Number(o.amount) || 0;
+      const itemsSig = (o.items || [])
+        .map(it => `${String(it.pattern || '').trim().toLowerCase()}x${Number(it.qty) || 0}`)
+        .sort()
+        .join(',');
+      return `${normDate}|${dealer}|${amount.toFixed(2)}|${itemsSig}`;
+    }
+
+    function deduplicateOrdersList(orders) {
+      const byId = new Map();
+      const seenSig = new Set();
+      const result = [];
+      (orders || []).forEach(raw => {
+        const o = normalizeOrderCredit(raw);
+        const cleanId = String(o.id || '').trim();
+        const sig = getOrderDedupeKey(o);
+        if (cleanId && byId.has(cleanId)) return;
+        if (seenSig.has(sig)) return;
+        if (cleanId) byId.set(cleanId, true);
+        seenSig.add(sig);
+        result.push(o);
+      });
+      return result;
+    }
+
     function normalizeOrderCredit(o) {
       const amount = Number(o.amount) || 0;
       const paid = o.paidAmount !== undefined ? Number(o.paidAmount) || 0 : amount;
@@ -1446,10 +1401,51 @@
       if (amount <= 0 || paid >= amount) paymentStatus = 'Paid';
       else if (paid > 0) paymentStatus = 'Partial';
       else paymentStatus = 'Unpaid';
-      return { ...o, amount, paidAmount: paid, dueAmount: due, paymentStatus };
+      return { ...o, date: normalizeOrderDate(o.date), amount, paidAmount: paid, dueAmount: due, paymentStatus };
     }
 
-    appData.orders = (appData.orders || []).map(normalizeOrderCredit);
+    appData.orders = deduplicateOrdersList(appData.orders || []);
+
+    function getLocalTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function normalizeVisitRecord(v) {
+      return {
+        ...v,
+        date: normalizeOrderDate(v.date),
+        followup: normalizeOrderDate(v.followup)
+      };
+    }
+
+    function getVisitDedupeKey(v) {
+      const normDate = normalizeOrderDate(v.date);
+      const dealer = String(v.dealerName || '').trim().toLowerCase();
+      return `${normDate}|${dealer}`;
+    }
+
+    function deduplicateVisitsList(visits) {
+      const byId = new Map();
+      const seenSig = new Set();
+      const result = [];
+      (visits || []).forEach(raw => {
+        const v = normalizeVisitRecord(raw);
+        const cleanId = String(v.id || '').trim();
+        const sig = getVisitDedupeKey(v);
+        if (cleanId && byId.has(cleanId)) return;
+        if (sig !== '|' && seenSig.has(sig)) return;
+        if (cleanId) byId.set(cleanId, true);
+        if (sig !== '|') seenSig.add(sig);
+        result.push(v);
+      });
+      return result;
+    }
+
+    appData.visits = deduplicateVisitsList(appData.visits || []);
 
     function parseLitersFromSize(sizeStr) {
       const m = String(sizeStr || '').match(/([\d.]+)\s*L/i);
@@ -4075,13 +4071,20 @@
           appData.products = mergeRecords(appData.products, cloud.products, p => String(p.partNo || p.description || '').trim().toLowerCase());
         }
         if (Array.isArray(cloud.orders) && cloud.orders.length > 0) {
-          appData.orders = mergeRecords(appData.orders, cloud.orders, o => `${String(o.date || '').slice(0, 10)}|${String(o.dealerName || '').trim().toLowerCase()}|${Number(o.amount) || 0}`);
+          const normalizedCloudOrders = cloud.orders.map(normalizeOrderCredit);
+          appData.orders = deduplicateOrdersList(
+            mergeRecords(appData.orders, normalizedCloudOrders, o => getOrderDedupeKey(o))
+          );
         }
         if (Array.isArray(cloud.visits) && cloud.visits.length > 0) {
-          appData.visits = mergeRecords(appData.visits, cloud.visits, v => `${String(v.date || '').slice(0, 10)}|${String(v.dealerName || '').trim().toLowerCase()}`);
+          const normalizedCloudVisits = cloud.visits.map(normalizeVisitRecord);
+          appData.visits = deduplicateVisitsList(
+            mergeRecords(appData.visits, normalizedCloudVisits, v => getVisitDedupeKey(v))
+          );
         }
       }
-      appData.orders = (appData.orders || []).map(normalizeOrderCredit);
+      appData.orders = deduplicateOrdersList(appData.orders || []);
+      appData.visits = deduplicateVisitsList(appData.visits || []);
       localStorage.setItem(DB_KEY, JSON.stringify(appData));
       renderAll();
     }
@@ -4163,7 +4166,7 @@
     }
 
     function switchTab(tab) {
-      ['dashboard', 'dealers', 'products', 'orders', 'visits', 'assistant'].forEach(t => {
+      ['dashboard', 'dealers', 'products', 'orders', 'visits'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
         const nav = document.getElementById(`nav-${t}`);
         if (nav) nav.classList.remove('tab-active');
@@ -4181,80 +4184,10 @@
         dealers: 'គ្រប់គ្រងបញ្ជីដេប៉ូ (Master Data)',
         products: 'បញ្ជីមុខទំនិញ (Product List)',
         orders: 'គ្រប់គ្រងការកម្ម៉ង់ & បំណុល (Orders & Credit)',
-        visits: 'ផែនការចុះជួបតាមតំបន់ (Zone & 8-Dealer Route)',
-        assistant: 'AI Business Assistant'
+        visits: 'ផែនការចុះជួបតាមតំបន់ (Zone & 8-Dealer Route)'
       };
       document.getElementById('page-title').innerText = titles[tab];
       if (tab === 'dashboard') updateDashboard();
-      if (tab === 'assistant') refreshAIInsights();
-    }
-
-    function getMCOBusinessSnapshot() {
-      const orders = (appData.orders || []).map(normalizeOrderCredit);
-      const totalSales = orders.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
-      const totalPaid = orders.reduce((sum, o) => sum + (Number(o.paidAmount) || 0), 0);
-      const totalDue = orders.reduce((sum, o) => sum + (Number(o.dueAmount) || 0), 0);
-      const dealerDue = {};
-      orders.forEach(o => { const name = String(o.dealerName || 'មិនស្គាល់ដេប៉ូ'); dealerDue[name] = (dealerDue[name] || 0) + (Number(o.dueAmount) || 0); });
-      const topDebtors = Object.entries(dealerDue).filter(([,due]) => due > 0).sort((a,b) => b[1]-a[1]).slice(0,5);
-      const followups = (appData.visits || []).filter(v => v.followup && String(v.followup).slice(0,10) <= new Date().toISOString().slice(0,10));
-      return { orders, totalSales, totalPaid, totalDue, totalLiters:orders.reduce((sum,o)=>sum+(Number(o.liters)||0),0), dealers:appData.dealers||[], products:appData.products||[], visits:appData.visits||[], topDebtors, followups };
-    }
-
-    function refreshAIInsights() {
-      const d = getMCOBusinessSnapshot();
-      const fmt = n => '$' + Number(n || 0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-      const set = (id,value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
-      set('ai-sales-total',fmt(d.totalSales)); set('ai-due-total',fmt(d.totalDue));
-      set('ai-dealer-total',d.dealers.length.toLocaleString()); set('ai-visit-total',d.visits.length.toLocaleString());
-      const insights=[];
-      if (d.totalDue > 0) insights.push({tone:'amber',title:'តាមដានការប្រមូលបំណុល',body:`មានបំណុលនៅសល់ ${fmt(d.totalDue)}។ សូមពិនិត្យដេប៉ូដែលមានសមតុល្យខ្ពស់ និងកំណត់ថ្ងៃទូទាត់។`});
-      else insights.push({tone:'green',title:'ស្ថានភាពបំណុលល្អ',body:'មិនមានបំណុលនៅសល់ក្នុង Orders ដែលបានកត់ត្រាទេ។'});
-      if (d.topDebtors.length) insights.push({tone:'blue',title:'ដេប៉ូគួរតាមដាន',body:d.topDebtors.slice(0,3).map(([n,v])=>`${n} (${fmt(v)})`).join(' • ')});
-      if (d.followups.length) insights.push({tone:'amber',title:'Follow-up ដល់កំណត់',body:`មាន ${d.followups.length} កំណត់ត្រា Follow-up ដល់ថ្ងៃ ឬហួសថ្ងៃ។ សូមរៀបចំការទាក់ទង។`});
-      else insights.push({tone:'green',title:'ផែនការ Follow-up',body:'មិនមាន Follow-up ដល់កំណត់តាមកំណត់ត្រាបច្ចុប្បន្នទេ។'});
-      if (!d.orders.length) insights.push({tone:'blue',title:'ចាប់ផ្តើមកត់ត្រាការលក់',body:'មិនទាន់មាន Order ទេ។ បញ្ចូលការកម្ម៉ង់ដំបូង ដើម្បីឱ្យការវិភាគមានភាពត្រឹមត្រូវ។'});
-      const el=document.getElementById('ai-insights-list');
-      if(el) el.innerHTML=insights.map(x=>`<div class="flex gap-3"><span class="w-2 h-2 rounded-full mt-1.5 ${x.tone==='amber'?'bg-amber-500':x.tone==='green'?'bg-emerald-500':'bg-blue-500'}"></span><div><p class="font-semibold text-slate-800">${escapeMCOHtml(x.title)}</p><p class="text-xs text-slate-500 leading-5 mt-0.5">${escapeMCOHtml(x.body)}</p></div></div>`).join('');
-    }
-
-    function escapeMCOHtml(value) { return String(value ?? '').replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch])); }
-
-    function appendMCOChat(role, message) {
-      const box=document.getElementById('ai-chat-messages'); if(!box) return;
-      const item=document.createElement('div');
-      item.className=role==='user'?'assistant-bubble bg-blue-50 text-slate-800 text-sm ml-5':'assistant-bubble bg-slate-50 text-slate-700 text-sm mr-5';
-      const label=document.createElement('div'); label.className='font-bold text-xs mb-1 '+(role==='user'?'text-blue-700':'text-blue-700'); label.textContent=role==='user'?'អ្នក':'MCO Assistant';
-      const body=document.createElement('div'); body.className='assistant-message-text'; body.textContent=message;
-      item.append(label,body); box.appendChild(item); box.scrollTop=box.scrollHeight;
-    }
-
-    function getMCOAssistantAnswer(question) {
-      const d=getMCOBusinessSnapshot(); const q=String(question||'').toLowerCase();
-      const money=n=>'$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-      if (/បំណុល|due|credit|ទូទាត់/.test(q)) {
-        const debt=d.topDebtors.length?d.topDebtors.map(([n,v],i)=>`${i+1}. ${n}: ${money(v)}`).join('\n'):'មិនមានបំណុលនៅសល់ទេ។';
-        return `ស្ថានភាពបំណុល៖ ${money(d.totalDue)}\nបានទូទាត់៖ ${money(d.totalPaid)}\nដេប៉ូដែលមានបំណុលខ្ពស់៖\n${debt}\n\nសំណើ៖ ទាក់ទងដេប៉ូដែលមានបំណុលខ្ពស់មុន និងកត់ត្រាកាលបរិច្ឆេទសន្យាទូទាត់ក្នុងការចុះជួប។`;
-      }
-      if (/ចុះជួប|visit|follow/.test(q)) {
-        const names=d.followups.map(v=>`${v.dealerName||'ដេប៉ូ'} (${String(v.followup).slice(0,10)})`);
-        return `មានកំណត់ត្រាចុះជួបសរុប ${d.visits.length} និង Follow-up ដល់កំណត់ ${d.followups.length}។\n${names.length?'ត្រូវតាមដាន៖ '+names.join(' • '):'មិនមាន Follow-up ដល់កំណត់តាមទិន្នន័យបច្ចុប្បន្នទេ។'}\n\nសំណើ៖ ផ្តល់អាទិភាពទៅដេប៉ូដែលមានបំណុល និងដេប៉ូដែលមិនទាន់មាន Order ថ្មី។`;
-      }
-      if (/បង្កើនការលក់|sales growth|លក់/.test(q)) {
-        return `លទ្ធផលបច្ចុប្បន្ន៖ ការលក់ ${money(d.totalSales)} ពី ${d.orders.length} Orders និងបរិមាណ ${d.totalLiters.toLocaleString()} L។\n\nយោបល់៖ 1) តាមដានដេប៉ូដែលមានការកម្ម៉ង់តិច។ 2) ផ្តល់អនុសាសន៍ផលិតផលតាមប្រភេទរថយន្ត/ម៉ូតូរបស់អតិថិជន។ 3) រៀបចំ Follow-up ក្រោយការលក់។ 4) ត្រួតពិនិត្យបំណុលមុនផ្តល់ឥណទានបន្ថែម។`;
-      }
-      return `សង្ខេបអាជីវកម្ម៖\n• ដេប៉ូ៖ ${d.dealers.length}\n• ផលិតផល៖ ${d.products.length}\n• Orders៖ ${d.orders.length}\n• ការលក់៖ ${money(d.totalSales)}\n• បានទូទាត់៖ ${money(d.totalPaid)}\n• បំណុលនៅសល់៖ ${money(d.totalDue)}\n• ចុះជួប៖ ${d.visits.length}\n\nខ្ញុំអាចវិភាគបន្ថែមលើការលក់ បំណុល ដេប៉ូ ឬផែនការចុះជួប។ សូមសួរជាក់លាក់ជាងនេះ។`;
-    }
-
-    function askMCOAssistant(question) {
-      const q=String(question||'').trim(); if(!q) return;
-      appendMCOChat('user',q); appendMCOChat('assistant',getMCOAssistantAnswer(q));
-    }
-
-    function sendMCOAssistantMessage(event) {
-      if(event) event.preventDefault();
-      const input=document.getElementById('ai-chat-input'); if(!input) return;
-      const q=input.value.trim(); if(!q) return; input.value=''; askMCOAssistant(q);
     }
 
     function refreshOrderDropdowns() {
@@ -4330,7 +4263,7 @@
       const totalPaid = appData.orders.reduce((s, o) => s + (Number(o.paidAmount) || 0), 0);
       const totalDue = appData.orders.reduce((s, o) => s + (Number(o.dueAmount) || 0), 0);
 
-      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayStr = getLocalTodayStr();
       const todayVisits = appData.visits.filter(v => String(v.date || '').slice(0, 10) === todayStr).length;
       const followupsDue = appData.visits.filter(v => v.followup && String(v.followup).slice(0, 10) <= todayStr);
 
@@ -4771,141 +4704,59 @@
     });
 
     let currentUserCoords = null;
-    let isRequestingGps = false;
 
-    function cleanPlaceQueryPart(raw) {
-      const s = String(raw || '').trim();
-      if (!s) return '';
-      return s.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
-    }
-
-    function refreshGpsStatusLabels(msg, coords = currentUserCoords) {
+    function refreshGpsStatusLabels(msg) {
       ['f-gps-status', 'v-gps-status'].forEach(id => {
         const el = document.getElementById(id);
-        if (!el) return;
-        if (coords && Number.isFinite(coords.lat) && Number.isFinite(coords.lng)) {
-          const pinUrl = `https://www.google.com/maps?q=${coords.lat},${coords.lng}`;
-          el.innerHTML = `${escapeMCOHtml(msg)} • <a href="${pinUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold hover:underline">មើលចំណុច GPS ខ្ញុំ</a>`;
-        } else {
-          el.textContent = msg;
-        }
+        if (el) el.innerText = msg;
       });
     }
 
     function requestCurrentLocation(onSuccess, onError) {
       if (!navigator.geolocation) {
-        const reason = 'GPS មិនត្រូវបានគាំទ្រដោយ Browser នេះទេ។ សូមប្រើ Chrome ឬ Safari។';
-        refreshGpsStatusLabels('ទីតាំងបច្ចុប្បន្ន៖ ' + reason);
-        if (onError) onError(reason);
+        const msg = 'ទីតាំងបច្ចុប្បន្ន៖ Browser នេះមិនគាំទ្រ GPS';
+        refreshGpsStatusLabels(msg);
+        if (onError) onError(msg);
         return;
       }
-      if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-        const reason = 'GPS ត្រូវការ HTTPS។ សូមបើកកម្មវិធីតាម HTTPS ឬ localhost។';
-        refreshGpsStatusLabels('ទីតាំងបច្ចុប្បន្ន៖ ' + reason);
-        if (onError) onError(reason);
-        return;
-      }
-      if (isRequestingGps) {
-        refreshGpsStatusLabels('ទីតាំងបច្ចុប្បន្ន៖ កំពុងទាញ GPS... សូមរង់ចាំបន្តិច។');
-        return;
-      }
-      isRequestingGps = true;
-      refreshGpsStatusLabels('ទីតាំងបច្ចុប្បន្ន៖ កំពុងស្នើសុំការអនុញ្ញាត GPS...');
+      refreshGpsStatusLabels('ទីតាំងបច្ចុប្បន្ន៖ កំពុងទាញ GPS...');
       navigator.geolocation.getCurrentPosition(
         pos => {
-          isRequestingGps = false;
           currentUserCoords = {
             lat: Number(pos.coords.latitude.toFixed(6)),
-            lng: Number(pos.coords.longitude.toFixed(6)),
-            accuracy: Number.isFinite(pos.coords.accuracy) ? Math.round(pos.coords.accuracy) : null,
-            updatedAt: new Date().toLocaleTimeString('km-KH', { hour: '2-digit', minute: '2-digit' })
+            lng: Number(pos.coords.longitude.toFixed(6))
           };
-          const accText = currentUserCoords.accuracy !== null ? ` (ភាពត្រឹមត្រូវប្រហែល ${currentUserCoords.accuracy}m)` : '';
-          refreshGpsStatusLabels(`GPS បានរកឃើញ៖ ${currentUserCoords.lat}, ${currentUserCoords.lng}${accText} [${currentUserCoords.updatedAt}]`, currentUserCoords);
+          refreshGpsStatusLabels(`ទីតាំងបច្ចុប្បន្ន៖ ${currentUserCoords.lat}, ${currentUserCoords.lng}`);
           updateDealerMapPreview();
           updateVisitMapPreview();
-
-          // Auto-save the detected GPS coordinates into the Map Link field
-          // of the form that is currently open, without overwriting an existing link.
-          const gpsMapUrl = `https://www.google.com/maps?q=${currentUserCoords.lat},${currentUserCoords.lng}`;
-          const dealerModal = document.getElementById('dealer-modal');
-          const dealerMapInput = document.getElementById('f-mapLink');
-          const visitModal = document.getElementById('visit-modal');
-          const visitMapInput = document.getElementById('v-mapLink');
-          if (dealerModal && !dealerModal.classList.contains('hidden') && dealerMapInput && !dealerMapInput.value.trim()) {
-            dealerMapInput.value = gpsMapUrl;
-            updateDealerMapPreview();
-          }
-          if (visitModal && !visitModal.classList.contains('hidden') && visitMapInput && !visitMapInput.value.trim()) {
-            visitMapInput.value = gpsMapUrl;
-            updateVisitMapPreview();
-          }
-
           if (onSuccess) onSuccess(currentUserCoords);
         },
         err => {
-          isRequestingGps = false;
-          let reason = 'មិនអាចទាញទីតាំងបានទេ';
-          if (err && err.code === 1) reason = 'អ្នកមិនទាន់អនុញ្ញាត Location ទេ។ សូមចុច Allow នៅក្នុង Browser។';
-          else if (err && err.code === 2) reason = 'រកមិនឃើញទីតាំង។ សូមបើក GPS ឬ Location Services នៅលើឧបករណ៍។';
-          else if (err && err.code === 3) reason = 'ការទាញ GPS អស់ពេល។ សូមសាកល្បងម្ដងទៀតនៅកន្លែងមានសញ្ញាល្អ។';
-          const msg = `ទីតាំងបច្ចុប្បន្ន៖ ${reason}`;
+          const msg = `ទីតាំងបច្ចុប្បន្ន៖ មិនអាចទាញ GPS (${err && err.message ? err.message : 'សូមអនុញ្ញាត Location'})`;
           refreshGpsStatusLabels(msg);
-          if (onError) onError(reason);
+          if (onError) onError(msg);
         },
-        { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 }
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
       );
     }
 
-    function normalizeMapUrl(rawUrl) {
-      const trimmed = String(rawUrl || '').trim();
-      if (!trimmed) return '';
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return 'https://' + trimmed;
-    }
-
     function buildGoogleMapsNavigationUrl(parts, coords = currentUserCoords) {
-      const cleanedParts = (parts || []).map(cleanPlaceQueryPart).filter(Boolean);
-      const uniqueParts = [];
-      cleanedParts.forEach(p => {
-        if (!uniqueParts.some(u => u.toLowerCase() === p.toLowerCase())) {
-          uniqueParts.push(p);
-        }
-      });
-      const destText = uniqueParts.join(', ') || 'Cambodia';
-      const destination = encodeURIComponent(destText);
+      const destText = parts.filter(Boolean).join(' ').trim();
+      const destination = encodeURIComponent(destText || 'Cambodia');
       if (coords && Number.isFinite(coords.lat) && Number.isFinite(coords.lng)) {
         return `https://www.google.com/maps/dir/?api=1&origin=${coords.lat},${coords.lng}&destination=${destination}&travelmode=driving`;
       }
       return `https://www.google.com/maps/search/?api=1&query=${destination}`;
     }
 
-    // Open Google Maps using a freshly detected GPS position at click time.
-    // A blank tab is opened synchronously so the browser does not block the popup
-    // while the GPS permission/location request is in progress.
-    function openRouteFromCurrentLocation(event, destinationParts) {
-      if (event) event.preventDefault();
-      const mapWindow = window.open('about:blank', '_blank');
-      if (!mapWindow) {
-        showToast('សូមអនុញ្ញាត Pop-up នៅក្នុង Browser ដើម្បីបើក Google Maps។');
-        return false;
-      }
-      requestCurrentLocation(coords => {
-        const routeUrl = buildGoogleMapsNavigationUrl(destinationParts, coords);
-        mapWindow.location.href = routeUrl;
-      }, reason => {
-        try { mapWindow.close(); } catch (e) {}
-        showToast(reason || 'មិនអាចទាញទីតាំង GPS បានទេ។');
-      });
-      return false;
-    }
-
     function buildDealerMapUrl(dOrObj) {
-      const customLink = normalizeMapUrl(dOrObj && dOrObj.mapLink);
-      if (customLink) return customLink;
+      const customLink = String((dOrObj && dOrObj.mapLink) || '').trim();
+      if (customLink) {
+        if (/^https?:\/\//i.test(customLink)) return customLink;
+        return 'https://' + customLink;
+      }
       return buildGoogleMapsNavigationUrl([
         dOrObj && dOrObj.dealerName,
-        dOrObj && dOrObj.commune,
         dOrObj && dOrObj.location,
         dOrObj && dOrObj.province,
         'Cambodia'
@@ -4919,10 +4770,8 @@
       const dName = (document.getElementById('f-dealerName') && document.getElementById('f-dealerName').value) || '';
       const prov = (document.getElementById('f-province') && document.getElementById('f-province').value) || '';
       const loc = (document.getElementById('f-location') && document.getElementById('f-location').value) || '';
-      const comm = (document.getElementById('f-commune') && document.getElementById('f-commune').value) || '';
       const raw = input ? input.value.trim() : '';
-      linkEl.href = buildDealerMapUrl({ dealerName: dName, commune: comm, province: prov, location: loc, mapLink: raw });
-      linkEl.onclick = raw ? null : (event) => openRouteFromCurrentLocation(event, [dName, comm, loc, prov, 'Cambodia']);
+      linkEl.href = buildDealerMapUrl({ dealerName: dName, province: prov, location: loc, mapLink: raw });
       if (raw) {
         linkEl.innerText = 'បើក Map Link →';
       } else if (currentUserCoords) {
@@ -4936,40 +4785,21 @@
       const dName = ((document.getElementById('f-dealerName') && document.getElementById('f-dealerName').value) || '').trim();
       const prov = ((document.getElementById('f-province') && document.getElementById('f-province').value) || '').trim();
       const loc = ((document.getElementById('f-location') && document.getElementById('f-location').value) || '').trim();
-      const comm = ((document.getElementById('f-commune') && document.getElementById('f-commune').value) || '').trim();
-      if (!dName && !prov && !loc && !comm) return showToast('សូមបញ្ចូលឈ្មោះដេប៉ូ ឬជ្រើសរើសខេត្ត/តំបន់ជាមុនសិន!');
-      const fill = (coords) => {
-        const generated = buildGoogleMapsNavigationUrl([dName, comm, loc, prov, 'Cambodia'], coords);
-        const input = document.getElementById('f-mapLink');
-        if (input) input.value = generated;
-        updateDealerMapPreview();
-        showToast(coords ? 'បានទាញ GPS និងបង្កើតផ្លូវទៅកាន់ដេប៉ូរួចរាល់!' : 'បានបង្កើត Map Link ស្វ័យប្រវត្តិ!');
-      };
-      if (currentUserCoords) fill(currentUserCoords);
-      else requestCurrentLocation(fill, () => {
-        const input = document.getElementById('f-mapLink');
-        if (input) input.value = buildGoogleMapsNavigationUrl([dName, comm, loc, prov, 'Cambodia'], null);
-        updateDealerMapPreview();
-        showToast('បានបង្កើត Map Link ដោយមិនមាន GPS ដើម។ សូមពិនិត្យការអនុញ្ញាត Location។');
-      });
+      if (!dName && !prov && !loc) {
+        return showToast('សូមបញ្ចូលឈ្មោះដេប៉ូ ឬជ្រើសរើសខេត្ត/តំបន់ជាមុនសិន!');
+      }
+      const generated = buildGoogleMapsNavigationUrl([dName, loc, prov, 'Cambodia']);
+      const input = document.getElementById('f-mapLink');
+      if (input) input.value = generated;
+      updateDealerMapPreview();
+      showToast(currentUserCoords ? 'បានបង្កើត Link ផ្លូវពីទីតាំងបច្ចុប្បន្ន!' : 'បានបង្កើត Map Link ស្វ័យប្រវត្តិ!');
     }
 
     function useCurrentLocationForDealerMap() {
-      const dName = ((document.getElementById('f-dealerName') && document.getElementById('f-dealerName').value) || '').trim();
-      const prov = ((document.getElementById('f-province') && document.getElementById('f-province').value) || '').trim();
-      const loc = ((document.getElementById('f-location') && document.getElementById('f-location').value) || '').trim();
-      const comm = ((document.getElementById('f-commune') && document.getElementById('f-commune').value) || '').trim();
-      requestCurrentLocation(coords => {
-        const input = document.getElementById('f-mapLink');
-        if (dName || loc || prov || comm) {
-          if (input) input.value = buildGoogleMapsNavigationUrl([dName, comm, loc, prov, 'Cambodia'], coords);
-          showToast('បានកំណត់ផ្លូវពី GPS របស់អ្នកទៅកាន់ដេប៉ូ!');
-        } else {
-          if (input) input.value = `https://www.google.com/maps?q=${coords.lat},${coords.lng}`;
-          showToast('បានបំពេញកូអរដោនេ GPS បច្ចុប្បន្នទៅក្នុង Map Link!');
-        }
-        updateDealerMapPreview();
-      }, reason => showToast(reason));
+      requestCurrentLocation(
+        () => autoFillDealerMapLink(),
+        () => showToast('សូមបើក GPS / អនុញ្ញាតទីតាំងបច្ចុប្បន្នលើឧបករណ៍!')
+      );
     }
 
     function setShopPhotoPreview(dataUrl, fileName = '') {
@@ -5215,10 +5045,28 @@ function readSheet_(ss, name, keyMap) {
     const obj = {};
     Object.keys(keyMap).forEach(k => {
       const idx = headers.indexOf(keyMap[k]);
-      obj[k] = idx !== -1 ? r[idx] : '';
+      let val = idx !== -1 ? r[idx] : '';
+      if ((k === 'date' || k === 'followup') && val) {
+        val = formatOrderDate_(val);
+      }
+      obj[k] = val;
     });
     return obj;
   });
+}
+
+function formatOrderDate_(val) {
+  if (!val) return '';
+  if (Object.prototype.toString.call(val) === '[object Date]' && !isNaN(val)) {
+    return Utilities.formatDate(val, 'Asia/Phnom_Penh', 'yyyy-MM-dd');
+  }
+  const s = String(val).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  const parsed = new Date(s);
+  if (!isNaN(parsed) && /[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}/.test(s)) {
+    return Utilities.formatDate(parsed, 'Asia/Phnom_Penh', 'yyyy-MM-dd');
+  }
+  return s.slice(0, 10);
 }
 
 function readOrders_(ss) {
@@ -5228,11 +5076,12 @@ function readOrders_(ss) {
   const h = vals[0].map(String);
   const map = {};
   vals.slice(1).forEach(r => {
-    const id = String(r[h.indexOf('ID')] || ('ORD-' + r[h.indexOf('Date')] + '-' + r[h.indexOf('Dealers Name')]));
+    const cleanDate = formatOrderDate_(r[h.indexOf('Date')]);
+    const id = String(r[h.indexOf('ID')] || ('ORD-' + cleanDate + '-' + r[h.indexOf('Dealers Name')]));
     if (!map[id]) {
       map[id] = {
         id: id,
-        date: String(r[h.indexOf('Date')] || '').slice(0, 10),
+        date: cleanDate,
         dealerName: String(r[h.indexOf('Dealers Name')] || ''),
         liters: 0, amount: 0,
         paidAmount: Number(r[h.indexOf('Paid ($)')]) || 0,
@@ -5614,32 +5463,45 @@ function readOrders_(ss) {
       document.getElementById('cart-summary-due').innerText = `ជំពាក់៖ $${due.toFixed(2)}`;
     }
 
+    let isSavingOrder = false;
+
     function saveOrder(e) {
       e.preventDefault();
+      if (isSavingOrder) return;
       if (!orderCart.length) return alert('សូមបន្ថែមយ៉ាងហោចណាស់ ១ មុខទំនិញក្នុងវិក្កយបត្រ!');
 
-      const subTotal = orderCart.reduce((s, x) => s + x.lineTotal, 0);
-      const totalLiters = orderCart.reduce((s, x) => s + x.liters, 0);
-      const discount = Number(document.getElementById('o-discount').value) || 0;
-      const grandTotal = Math.max(0, subTotal - discount);
-      const paidAmount = Number(document.getElementById('o-paid').value) || 0;
+      isSavingOrder = true;
+      const submitBtn = e.target ? e.target.querySelector('button[type="submit"]') : null;
+      if (submitBtn) submitBtn.disabled = true;
 
-      const record = normalizeOrderCredit({
-        id: 'ORD-' + Date.now(),
-        date: document.getElementById('o-date').value,
-        dealerName: document.getElementById('o-dealerName').value.trim(),
-        items: [...orderCart],
-        liters: totalLiters,
-        discount,
-        amount: grandTotal,
-        paidAmount
-      });
+      try {
+        const subTotal = orderCart.reduce((s, x) => s + x.lineTotal, 0);
+        const totalLiters = orderCart.reduce((s, x) => s + x.liters, 0);
+        const discount = Number(document.getElementById('o-discount').value) || 0;
+        const grandTotal = Math.max(0, subTotal - discount);
+        const paidAmount = Number(document.getElementById('o-paid').value) || 0;
 
-      appData.orders.unshift(record);
-      persistData();
-      renderOrders();
-      closeModal('order-modal');
-      showToast('បានរក្សាទុកវិក្កយបត្រកម្ម៉ង់!');
+        const record = normalizeOrderCredit({
+          id: 'ORD-' + Date.now(),
+          date: document.getElementById('o-date').value,
+          dealerName: document.getElementById('o-dealerName').value.trim(),
+          items: [...orderCart],
+          liters: totalLiters,
+          discount,
+          amount: grandTotal,
+          paidAmount
+        });
+
+        appData.orders = deduplicateOrdersList([record, ...(appData.orders || [])]);
+        orderCart = [];
+        persistData();
+        renderOrders();
+        closeModal('order-modal');
+        showToast('បានរក្សាទុកវិក្កយបត្រកម្ម៉ង់!');
+      } finally {
+        isSavingOrder = false;
+        if (submitBtn) submitBtn.disabled = false;
+      }
     }
 
     function markOrderPaid(id) {
@@ -5863,10 +5725,11 @@ function readOrders_(ss) {
 
     function autoGenerateEightVisits() {
       const zoneSel = document.getElementById('route-zone-select').value;
-      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayStr = getLocalTodayStr();
+      appData.visits = deduplicateVisitsList(appData.visits || []);
       const existingToday = new Set(
         appData.visits
-          .filter(v => String(v.date || '').slice(0, 10) === todayStr)
+          .filter(v => normalizeOrderDate(v.date) === todayStr)
           .map(v => String(v.dealerName || '').trim().toLowerCase())
       );
       const needed = Math.max(0, 8 - existingToday.size);
@@ -5882,28 +5745,27 @@ function readOrders_(ss) {
 
       if (!pool.length) return showToast('មិនមានដេប៉ូបន្ថែមក្នុងតំបន់នេះដើម្បីបង្កើតទេ!');
 
-      pool.forEach(d => {
-        appData.visits.unshift({
-          id: 'VST-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-          date: todayStr,
-          dealerName: d.dealerName,
-          location: d.location || d.province || '',
-          purpose: `ផែនការចុះជួបប្រចាំថ្ងៃ${zoneSel ? ' (' + zoneSel + ')' : ''}`,
-          stock: 0,
-          newOrder: 0,
-          amount: 0,
-          followup: '',
-          status: 'រង់ចាំចុះជួប'
-        });
-      });
+      const newItems = pool.map(d => normalizeVisitRecord({
+        id: 'VST-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        date: todayStr,
+        dealerName: d.dealerName,
+        location: d.location || d.province || '',
+        purpose: `ផែនការចុះជួបប្រចាំថ្ងៃ${zoneSel ? ' (' + zoneSel + ')' : ''}`,
+        stock: 0,
+        newOrder: 0,
+        amount: 0,
+        followup: '',
+        status: 'រង់ចាំចុះជួប'
+      }));
 
+      appData.visits = deduplicateVisitsList([...newItems, ...(appData.visits || [])]);
       persistData();
       renderVisits();
       showToast(`បានបង្កើតផែនការចុះជួបបន្ថែម ${pool.length} ដេប៉ូសម្រាប់ថ្ងៃនេះ!`);
     }
 
     function moveTodayVisitRoute(visitId, direction) {
-      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayStr = getLocalTodayStr();
       const todayItems = appData.visits.filter(v => String(v.date || '').slice(0, 10) === todayStr);
       const pos = todayItems.findIndex(v => v.id === visitId);
       if (pos === -1) return;
@@ -5924,7 +5786,7 @@ function readOrders_(ss) {
     }
 
     function renderTodayRouteAndMonthlySummary(monthFilter) {
-      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayStr = getLocalTodayStr();
       const todayVisits = appData.visits.filter(v => String(v.date || '').slice(0, 10) === todayStr).slice(0, 8);
 
       const routeMeta = document.getElementById('today-route-meta');
@@ -5989,7 +5851,7 @@ function readOrders_(ss) {
 
     function renderVisits() {
       const monthFilter = document.getElementById('filter-visit-month').value;
-      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayStr = getLocalTodayStr();
       const todayCount = appData.visits.filter(v => String(v.date || '').slice(0, 10) === todayStr).length;
       const pct = Math.min(100, Math.round((todayCount / 8) * 100));
       document.getElementById('visit-quota-label').innerText = `វឌ្ឍនភាពថ្ងៃនេះ៖ ${todayCount} / 8 ដេប៉ូ`;
@@ -6028,15 +5890,17 @@ function readOrders_(ss) {
     }
 
     function buildVisitMapUrl(vOrObj) {
-      const customLink = normalizeMapUrl(vOrObj && vOrObj.mapLink);
-      if (customLink) return customLink;
+      const customLink = String((vOrObj && vOrObj.mapLink) || '').trim();
+      if (customLink) {
+        if (/^https?:\/\//i.test(customLink)) return customLink;
+        return 'https://' + customLink;
+      }
       const dObj = (appData.dealers || []).find(
         d => String(d.dealerName || '').trim().toLowerCase() === String((vOrObj && vOrObj.dealerName) || '').trim().toLowerCase()
       );
       return buildGoogleMapsNavigationUrl([
         vOrObj && vOrObj.dealerName,
         vOrObj && vOrObj.location,
-        dObj && dObj.commune,
         dObj && dObj.province,
         'Cambodia'
       ]);
@@ -6050,8 +5914,6 @@ function readOrders_(ss) {
       const loc = (document.getElementById('v-location') && document.getElementById('v-location').value) || '';
       const raw = input ? input.value.trim() : '';
       linkEl.href = buildVisitMapUrl({ dealerName: dName, location: loc, mapLink: raw });
-      const dObj = (appData.dealers || []).find(d => String(d.dealerName || '').trim().toLowerCase() === dName.trim().toLowerCase());
-      linkEl.onclick = raw ? null : (event) => openRouteFromCurrentLocation(event, [dName, loc, dObj && dObj.commune, dObj && dObj.province, 'Cambodia']);
       if (raw) {
         linkEl.innerText = 'បើក Map Link →';
       } else if (currentUserCoords) {
@@ -6064,39 +5926,24 @@ function readOrders_(ss) {
     function autoFillVisitMapLink() {
       const dName = ((document.getElementById('v-dealerName') && document.getElementById('v-dealerName').value) || '').trim();
       const loc = ((document.getElementById('v-location') && document.getElementById('v-location').value) || '').trim();
-      if (!dName && !loc) return showToast('សូមជ្រើសរើសឈ្មោះដេប៉ូ ឬទីតាំងជាមុនសិន!');
-      const dObj = (appData.dealers || []).find(d => String(d.dealerName || '').trim().toLowerCase() === dName.toLowerCase());
-      const fill = (coords) => {
-        const generated = buildGoogleMapsNavigationUrl([dName, loc, dObj && dObj.commune, dObj && dObj.province, 'Cambodia'], coords);
-        const input = document.getElementById('v-mapLink');
-        if (input) input.value = generated;
-        updateVisitMapPreview();
-        showToast(coords ? 'បានទាញ GPS និងបង្កើតផ្លូវទៅកាន់ដេប៉ូរួចរាល់!' : 'បានបង្កើត Map Link ស្វ័យប្រវត្តិ!');
-      };
-      if (currentUserCoords) fill(currentUserCoords);
-      else requestCurrentLocation(fill, () => {
-        const input = document.getElementById('v-mapLink');
-        if (input) input.value = buildGoogleMapsNavigationUrl([dName, loc, dObj && dObj.commune, dObj && dObj.province, 'Cambodia'], null);
-        updateVisitMapPreview();
-        showToast('បានបង្កើត Map Link ដោយមិនមាន GPS ដើម។ សូមពិនិត្យការអនុញ្ញាត Location។');
-      });
+      if (!dName && !loc) {
+        return showToast('សូមជ្រើសរើសឈ្មោះដេប៉ូ ឬទីតាំងជាមុនសិន!');
+      }
+      const dObj = (appData.dealers || []).find(
+        d => String(d.dealerName || '').trim().toLowerCase() === dName.toLowerCase()
+      );
+      const generated = buildGoogleMapsNavigationUrl([dName, loc, dObj && dObj.province, 'Cambodia']);
+      const input = document.getElementById('v-mapLink');
+      if (input) input.value = generated;
+      updateVisitMapPreview();
+      showToast(currentUserCoords ? 'បានបង្កើត Link ផ្លូវពីទីតាំងបច្ចុប្បន្ន!' : 'បានបង្កើត Map Link ស្វ័យប្រវត្តិ!');
     }
 
     function useCurrentLocationForVisitMap() {
-      const dName = ((document.getElementById('v-dealerName') && document.getElementById('v-dealerName').value) || '').trim();
-      const loc = ((document.getElementById('v-location') && document.getElementById('v-location').value) || '').trim();
-      const dObj = (appData.dealers || []).find(d => String(d.dealerName || '').trim().toLowerCase() === dName.toLowerCase());
-      requestCurrentLocation(coords => {
-        const input = document.getElementById('v-mapLink');
-        if (dName || loc) {
-          if (input) input.value = buildGoogleMapsNavigationUrl([dName, loc, dObj && dObj.commune, dObj && dObj.province, 'Cambodia'], coords);
-          showToast('បានកំណត់ផ្លូវចុះជួបពី GPS បច្ចុប្បន្ន!');
-        } else {
-          if (input) input.value = `https://www.google.com/maps?q=${coords.lat},${coords.lng}`;
-          showToast('បានបំពេញកូអរដោនេ GPS បច្ចុប្បន្នទៅក្នុង Map Link!');
-        }
-        updateVisitMapPreview();
-      }, reason => showToast(reason));
+      requestCurrentLocation(
+        () => autoFillVisitMapLink(),
+        () => showToast('សូមបើក GPS / អនុញ្ញាតទីតាំងបច្ចុប្បន្នលើឧបករណ៍!')
+      );
     }
 
     function openVisitModal() {
@@ -6154,32 +6001,45 @@ function readOrders_(ss) {
       lucide.createIcons();
     }
 
+    let isSavingVisit = false;
+
     function saveVisit(e) {
       e.preventDefault();
-      const id = document.getElementById('visit-id').value;
-      const record = {
-        id: id || 'VST-' + Date.now(),
-        date: document.getElementById('v-date').value,
-        dealerName: document.getElementById('v-dealerName').value.trim(),
-        location: document.getElementById('v-location').value.trim(),
-        purpose: document.getElementById('v-purpose').value.trim(),
-        stock: Number(document.getElementById('v-stock').value) || 0,
-        newOrder: Number(document.getElementById('v-newOrder').value) || 0,
-        amount: Number(document.getElementById('v-amount').value) || 0,
-        followup: document.getElementById('v-followup').value,
-        mapLink: ((document.getElementById('v-mapLink') && document.getElementById('v-mapLink').value) || '').trim(),
-        status: document.getElementById('v-status').value.trim()
-      };
-      if (id) {
-        const idx = appData.visits.findIndex(x => x.id === id);
-        if (idx !== -1) appData.visits[idx] = record;
-      } else {
-        appData.visits.unshift(record);
+      if (isSavingVisit) return;
+      isSavingVisit = true;
+      const submitBtn = e.target ? e.target.querySelector('button[type="submit"]') : null;
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const id = document.getElementById('visit-id').value;
+        const record = normalizeVisitRecord({
+          id: id || 'VST-' + Date.now(),
+          date: document.getElementById('v-date').value,
+          dealerName: document.getElementById('v-dealerName').value.trim(),
+          location: document.getElementById('v-location').value.trim(),
+          purpose: document.getElementById('v-purpose').value.trim(),
+          stock: Number(document.getElementById('v-stock').value) || 0,
+          newOrder: Number(document.getElementById('v-newOrder').value) || 0,
+          amount: Number(document.getElementById('v-amount').value) || 0,
+          followup: document.getElementById('v-followup').value,
+          mapLink: ((document.getElementById('v-mapLink') && document.getElementById('v-mapLink').value) || '').trim(),
+          status: document.getElementById('v-status').value.trim()
+        });
+        if (id) {
+          const idx = appData.visits.findIndex(x => x.id === id);
+          if (idx !== -1) appData.visits[idx] = record;
+          appData.visits = deduplicateVisitsList(appData.visits);
+        } else {
+          appData.visits = deduplicateVisitsList([record, ...(appData.visits || [])]);
+        }
+        persistData();
+        renderVisits();
+        closeModal('visit-modal');
+        showToast(id ? 'បានកែប្រែកំណត់ត្រាចុះជួប!' : 'បានរក្សាទុកកំណត់ត្រាចុះជួប!');
+      } finally {
+        isSavingVisit = false;
+        if (submitBtn) submitBtn.disabled = false;
       }
-      persistData();
-      renderVisits();
-      closeModal('visit-modal');
-      showToast(id ? 'បានកែប្រែកំណត់ត្រាចុះជួប!' : 'បានរក្សាទុកកំណត់ត្រាចុះជួប!');
     }
 
     function deleteVisit(id) {
@@ -6432,7 +6292,6 @@ function readOrders_(ss) {
       applyTheme(localStorage.getItem(THEME_KEY) || 'light');
       lucide.createIcons();
       renderAll();
-      refreshAIInsights();
       updateSyncStatusUI('ready');
       if (getGoogleSheetUrl()) pullFromGoogleSheets(false);
     });
