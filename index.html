@@ -997,15 +997,12 @@
           <div class="sm:col-span-2">
             <div class="flex items-center justify-between gap-2 mb-1">
               <label class="block font-semibold text-slate-700">Map Link (Google Maps URL)</label>
-              <a id="f-map-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-blue-600 hover:underline">ស្វែងរកក្នុង Google Maps →</a>
+              <a id="f-map-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-blue-600 hover:underline">បើកក្នុង Google Maps →</a>
             </div>
             <div class="flex flex-wrap sm:flex-nowrap gap-2">
-              <input type="url" id="f-mapLink" oninput="updateDealerMapPreview()" placeholder="https://maps.google.com/... ឬ https://www.google.com/maps/..." class="flex-1 min-w-0 px-3 py-2 border border-slate-300 rounded-lg font-mono text-[11px]" />
-              <button type="button" onclick="useCurrentLocationForDealerMap()" title="កំណត់ផ្លូវពីទីតាំងបច្ចុប្បន្នរបស់អ្នកទៅដេប៉ូ" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">
-                ទីតាំងខ្ញុំ
-              </button>
-              <button type="button" onclick="autoFillDealerMapLink()" title="បង្កើត Link ផែនទីពីឈ្មោះដេប៉ូ & ខេត្ត/តំបន់" class="px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">
-                Auto Map
+              <input type="url" id="f-mapLink" oninput="updateDealerMapPreview()" placeholder="https://www.google.com/maps?q=..." class="flex-1 min-w-0 px-3 py-2 border border-slate-300 rounded-lg font-mono text-[11px]" />
+              <button type="button" id="f-depot-loc-btn" onclick="captureDealerDepotLocation()" title="ចាប់យកទីតាំងដេប៉ូពីទីតាំងបច្ចុប្បន្ន" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+                ទីតាំងដេប៉ូ
               </button>
             </div>
             <p id="f-gps-status" class="text-[11px] text-slate-500 mt-1">ទីតាំងបច្ចុប្បន្ន៖ កំពុងរង់ចាំ GPS...</p>
@@ -1251,15 +1248,12 @@
           <div class="col-span-2">
             <div class="flex items-center justify-between gap-2 mb-1">
               <label class="block font-semibold text-slate-700">Map Link (Google Maps URL)</label>
-              <a id="v-map-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-blue-600 hover:underline">ស្វែងរកក្នុង Google Maps →</a>
+              <a id="v-map-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-blue-600 hover:underline">បើកក្នុង Google Maps →</a>
             </div>
             <div class="flex flex-wrap sm:flex-nowrap gap-2">
-              <input type="url" id="v-mapLink" oninput="updateVisitMapPreview()" placeholder="https://maps.google.com/... ឬ https://www.google.com/maps/..." class="flex-1 min-w-0 px-3 py-2 border border-slate-300 rounded-lg font-mono text-[11px]" />
-              <button type="button" onclick="useCurrentLocationForVisitMap()" title="កំណត់ផ្លូវចុះជួបពីទីតាំងបច្ចុប្បន្នរបស់អ្នក" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">
-                ទីតាំងខ្ញុំ
-              </button>
-              <button type="button" onclick="autoFillVisitMapLink()" title="បង្កើត Link ផែនទីពីឈ្មោះដេប៉ូ & ទីតាំង" class="px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">
-                Auto Map
+              <input type="url" id="v-mapLink" oninput="updateVisitMapPreview()" placeholder="https://www.google.com/maps?q=..." class="flex-1 min-w-0 px-3 py-2 border border-slate-300 rounded-lg font-mono text-[11px]" />
+              <button type="button" id="v-depot-loc-btn" onclick="captureVisitDepotLocation()" title="ចាប់យកទីតាំងដេប៉ូពីទីតាំងបច្ចុប្បន្ន" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+                ទីតាំងដេប៉ូ
               </button>
             </div>
             <p id="v-gps-status" class="text-[11px] text-slate-500 mt-1">ទីតាំងបច្ចុប្បន្ន៖ កំពុងរង់ចាំ GPS...</p>
@@ -4763,6 +4757,72 @@
       ]);
     }
 
+    function captureCurrentLocationForInput(inputId, statusId, btnId, previewFn) {
+      const inputEl = document.getElementById(inputId);
+      const statusEl = document.getElementById(statusId);
+      const btnEl = document.getElementById(btnId);
+
+      if (!navigator.geolocation) {
+        alert('Browser របស់អ្នកមិនគាំទ្រការចាប់ទីតាំង (GPS) ទេ។');
+        return;
+      }
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = 'កំពុងចាប់...';
+      }
+      if (statusEl) {
+        statusEl.innerText = 'ទីតាំងបច្ចុប្បន្ន៖ កំពុងទាញ GPS...';
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lng = Number(pos.coords.longitude.toFixed(6));
+          currentUserCoords = { lat, lng };
+
+          const depotMapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          if (inputEl) {
+            inputEl.value = depotMapsUrl;
+            inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          if (statusEl) {
+            statusEl.innerText = `ទីតាំងបច្ចុប្បន្ន៖ ${lat}, ${lng}`;
+          }
+          if (typeof previewFn === 'function') previewFn();
+
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = 'ទីតាំងដេប៉ូ';
+          }
+          showToast('បានចាប់យកទីតាំងដេប៉ូពីទីតាំងបច្ចុប្បន្ន!');
+        },
+        (err) => {
+          const reason = err && err.code === err.PERMISSION_DENIED
+            ? 'សូមអនុញ្ញាត Location Permission ជាមុន'
+            : (err && err.message ? err.message : 'មិនអាចទាញ GPS');
+          if (statusEl) {
+            statusEl.innerText = `ទីតាំងបច្ចុប្បន្ន៖ ${reason}`;
+          }
+          alert('មិនអាចចាប់យកទីតាំងបច្ចុប្បន្នបានទេ៖ ' + reason);
+
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = 'ទីតាំងដេប៉ូ';
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function captureDealerDepotLocation() {
+      captureCurrentLocationForInput('f-mapLink', 'f-gps-status', 'f-depot-loc-btn', updateDealerMapPreview);
+    }
+
+    function captureVisitDepotLocation() {
+      captureCurrentLocationForInput('v-mapLink', 'v-gps-status', 'v-depot-loc-btn', updateVisitMapPreview);
+    }
+
     function updateDealerMapPreview() {
       const input = document.getElementById('f-mapLink');
       const linkEl = document.getElementById('f-map-preview-link');
@@ -4772,34 +4832,18 @@
       const loc = (document.getElementById('f-location') && document.getElementById('f-location').value) || '';
       const raw = input ? input.value.trim() : '';
       linkEl.href = buildDealerMapUrl({ dealerName: dName, province: prov, location: loc, mapLink: raw });
-      if (raw) {
-        linkEl.innerText = 'បើក Map Link →';
-      } else if (currentUserCoords) {
-        linkEl.innerText = 'បើកផ្លូវពីទីតាំងបច្ចុប្បន្ន →';
-      } else {
-        linkEl.innerText = 'ស្វែងរកក្នុង Google Maps →';
-      }
+      linkEl.innerText = raw ? 'បើក Map Link →' : 'បើកក្នុង Google Maps →';
     }
 
-    function autoFillDealerMapLink() {
-      const dName = ((document.getElementById('f-dealerName') && document.getElementById('f-dealerName').value) || '').trim();
-      const prov = ((document.getElementById('f-province') && document.getElementById('f-province').value) || '').trim();
-      const loc = ((document.getElementById('f-location') && document.getElementById('f-location').value) || '').trim();
-      if (!dName && !prov && !loc) {
-        return showToast('សូមបញ្ចូលឈ្មោះដេប៉ូ ឬជ្រើសរើសខេត្ត/តំបន់ជាមុនសិន!');
-      }
-      const generated = buildGoogleMapsNavigationUrl([dName, loc, prov, 'Cambodia']);
-      const input = document.getElementById('f-mapLink');
-      if (input) input.value = generated;
-      updateDealerMapPreview();
-      showToast(currentUserCoords ? 'បានបង្កើត Link ផ្លូវពីទីតាំងបច្ចុប្បន្ន!' : 'បានបង្កើត Map Link ស្វ័យប្រវត្តិ!');
-    }
-
-    function useCurrentLocationForDealerMap() {
-      requestCurrentLocation(
-        () => autoFillDealerMapLink(),
-        () => showToast('សូមបើក GPS / អនុញ្ញាតទីតាំងបច្ចុប្បន្នលើឧបករណ៍!')
-      );
+    function updateVisitMapPreview() {
+      const input = document.getElementById('v-mapLink');
+      const linkEl = document.getElementById('v-map-preview-link');
+      if (!linkEl) return;
+      const dName = (document.getElementById('v-dealerName') && document.getElementById('v-dealerName').value) || '';
+      const loc = (document.getElementById('v-location') && document.getElementById('v-location').value) || '';
+      const raw = input ? input.value.trim() : '';
+      linkEl.href = buildVisitMapUrl({ dealerName: dName, location: loc, mapLink: raw });
+      linkEl.innerText = raw ? 'បើក Map Link →' : 'បើកក្នុង Google Maps →';
     }
 
     function setShopPhotoPreview(dataUrl, fileName = '') {
@@ -5906,45 +5950,7 @@ function readOrders_(ss) {
       ]);
     }
 
-    function updateVisitMapPreview() {
-      const input = document.getElementById('v-mapLink');
-      const linkEl = document.getElementById('v-map-preview-link');
-      if (!linkEl) return;
-      const dName = (document.getElementById('v-dealerName') && document.getElementById('v-dealerName').value) || '';
-      const loc = (document.getElementById('v-location') && document.getElementById('v-location').value) || '';
-      const raw = input ? input.value.trim() : '';
-      linkEl.href = buildVisitMapUrl({ dealerName: dName, location: loc, mapLink: raw });
-      if (raw) {
-        linkEl.innerText = 'បើក Map Link →';
-      } else if (currentUserCoords) {
-        linkEl.innerText = 'បើកផ្លូវពីទីតាំងបច្ចុប្បន្ន →';
-      } else {
-        linkEl.innerText = 'ស្វែងរកក្នុង Google Maps →';
-      }
-    }
 
-    function autoFillVisitMapLink() {
-      const dName = ((document.getElementById('v-dealerName') && document.getElementById('v-dealerName').value) || '').trim();
-      const loc = ((document.getElementById('v-location') && document.getElementById('v-location').value) || '').trim();
-      if (!dName && !loc) {
-        return showToast('សូមជ្រើសរើសឈ្មោះដេប៉ូ ឬទីតាំងជាមុនសិន!');
-      }
-      const dObj = (appData.dealers || []).find(
-        d => String(d.dealerName || '').trim().toLowerCase() === dName.toLowerCase()
-      );
-      const generated = buildGoogleMapsNavigationUrl([dName, loc, dObj && dObj.province, 'Cambodia']);
-      const input = document.getElementById('v-mapLink');
-      if (input) input.value = generated;
-      updateVisitMapPreview();
-      showToast(currentUserCoords ? 'បានបង្កើត Link ផ្លូវពីទីតាំងបច្ចុប្បន្ន!' : 'បានបង្កើត Map Link ស្វ័យប្រវត្តិ!');
-    }
-
-    function useCurrentLocationForVisitMap() {
-      requestCurrentLocation(
-        () => autoFillVisitMapLink(),
-        () => showToast('សូមបើក GPS / អនុញ្ញាតទីតាំងបច្ចុប្បន្នលើឧបករណ៍!')
-      );
-    }
 
     function openVisitModal() {
       document.getElementById('visit-form').reset();
