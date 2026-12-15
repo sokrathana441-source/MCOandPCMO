@@ -316,7 +316,23 @@
 </head>
 <body class="text-slate-800 antialiased pb-16 md:pb-0">
 
-  <div class="flex h-screen overflow-hidden">
+
+  <!-- Basic User Login -->
+  <section id="mco-login" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-red-600 text-xl font-bold text-white">RZ</div>
+      <div class="text-center mb-6"><h1 class="text-2xl font-bold text-slate-900">MCO RZ Oil V5.2</h1><p class="mt-1 text-sm text-slate-500">សូមចូលគណនីដើម្បីបន្ត</p></div>
+      <form id="mco-login-form" class="space-y-4">
+        <label class="block text-sm font-semibold text-slate-700">Username<input id="mco-login-user" autocomplete="username" required class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500" placeholder="បញ្ចូល Username"></label>
+        <label class="block text-sm font-semibold text-slate-700">Password<input id="mco-login-pass" type="password" autocomplete="current-password" required class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500" placeholder="បញ្ចូល Password"></label>
+        <p id="mco-login-error" class="hidden text-sm text-red-600">Username ឬ Password មិនត្រឹមត្រូវទេ។</p>
+        <button class="w-full rounded-xl bg-blue-600 px-4 py-3 font-bold text-white hover:bg-blue-700">ចូលប្រើប្រាស់ (Login)</button>
+      </form>
+      <p class="mt-5 text-center text-[11px] leading-5 text-slate-400">Basic Login · គណនីដំបូង: admin / admin123</p>
+    </div>
+  </section>
+
+  <div id="mco-app" class="flex h-screen overflow-hidden" style="display:none">
     <!-- Desktop Sidebar -->
     <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between hidden md:flex">
       <div>
@@ -449,6 +465,11 @@
           <button onclick="resetSampleData()" title="ស្ដារទិន្នន័យដើមឡើងវិញ" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition">
             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
           </button>
+          <div class="flex items-center gap-1.5 border-l border-slate-200 pl-2 ml-1">
+            <span id="mco-current-user" class="hidden sm:inline text-[11px] font-semibold text-slate-600"></span>
+            <button id="mco-users-btn" onclick="manageMcoUsers()" class="hidden px-2 py-2 rounded-lg bg-violet-50 text-violet-700 text-xs font-semibold" title="គ្រប់គ្រង User">Users</button>
+            <button onclick="mcoLogout()" class="px-2 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Logout</button>
+          </div>
         </div>
       </header>
 
@@ -1338,25 +1359,57 @@
     let volChartInstance = null;
 
     function normalizeOrderDate(val) {
-      if (!val) return '';
-      if (val instanceof Date && !isNaN(val)) {
-        const y = val.getFullYear();
-        const m = String(val.getMonth() + 1).padStart(2, '0');
-        const d = String(val.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+      if (val === null || val === undefined || val === '') return '';
+      // Keep date-only values as text: Date parsing can shift a day across time zones.
+      if (val instanceof Date && !isNaN(val.getTime())) {
+        return `${val.getFullYear()}-${String(val.getMonth() + 1).padStart(2, '0')}-${String(val.getDate()).padStart(2, '0')}`;
       }
       const s = String(val).trim();
-      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
-      if (/^[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}/.test(s)) {
-        const parsed = new Date(s);
-        if (!isNaN(parsed)) {
-          const y = parsed.getFullYear();
-          const m = String(parsed.getMonth() + 1).padStart(2, '0');
-          const d = String(parsed.getDate()).padStart(2, '0');
-          return `${y}-${m}-${d}`;
-        }
+      let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (m) return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+      // Support common spreadsheet display values such as 15/12/2026.
+      m = s.match(/^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$/);
+      if (m) return `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`;
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
       }
       return s.slice(0, 10);
+    }
+
+    function mergeOrdersByIdentity(existingArr, incomingArr) {
+      const result = [...(existingArr || [])];
+      const indexById = new Map();
+      result.forEach((order, index) => {
+        const id = String(order.id || '').trim();
+        if (id) indexById.set(id, index);
+      });
+      (incomingArr || []).forEach(raw => {
+        const incoming = normalizeOrderCredit(raw);
+        const id = String(incoming.id || '').trim();
+        if (id && indexById.has(id)) {
+          const index = indexById.get(id);
+          result[index] = { ...result[index], ...incoming };
+          return;
+        }
+        const signature = getOrderDedupeKey(incoming);
+        const index = result.findIndex(item => getOrderDedupeKey(item) === signature);
+        if (index >= 0) result[index] = { ...result[index], ...incoming };
+        else {
+          if (id) indexById.set(id, result.length);
+          result.push(incoming);
+        }
+      });
+      // Remove duplicate IDs only. Distinct IDs may represent legitimate repeat orders
+      // with the same dealer, date, amount and items.
+      const seenIds = new Set();
+      return result.filter(order => {
+        const id = String(order.id || '').trim();
+        if (!id) return true;
+        if (seenIds.has(id)) return false;
+        seenIds.add(id);
+        return true;
+      });
     }
 
     function getOrderDedupeKey(o) {
@@ -4066,9 +4119,9 @@
         }
         if (Array.isArray(cloud.orders) && cloud.orders.length > 0) {
           const normalizedCloudOrders = cloud.orders.map(normalizeOrderCredit);
-          appData.orders = deduplicateOrdersList(
-            mergeRecords(appData.orders, normalizedCloudOrders, o => getOrderDedupeKey(o))
-          );
+          // Prefer the stable invoice/order ID across devices; date-based matching can
+          // create duplicate orders when one device has an old/incorrect date cached.
+          appData.orders = mergeOrdersByIdentity(appData.orders, normalizedCloudOrders);
         }
         if (Array.isArray(cloud.visits) && cloud.visits.length > 0) {
           const normalizedCloudVisits = cloud.visits.map(normalizeVisitRecord);
@@ -6294,7 +6347,111 @@ function readOrders_(ss) {
       setTheme(next);
     }
 
+
+    // ===== MCO BASIC USER LOGIN & ROLE PERMISSIONS =====
+    const MCO_USERS_KEY = 'mco_rzoil_basic_users_v1';
+    const MCO_SESSION_KEY = 'mco_rzoil_basic_session_v1';
+    const MCO_DEFAULT_USERS = [
+      { username: 'admin', password: 'admin123', role: 'Admin', active: true },
+      { username: 'manager', password: 'manager123', role: 'Manager', active: true },
+      { username: 'sales', password: 'sales123', role: 'Sales', active: true },
+      { username: 'viewer', password: 'viewer123', role: 'Viewer', active: true }
+    ];
+    let mcoCurrentUser = null;
+    function mcoGetUsers() {
+      try { const u = JSON.parse(localStorage.getItem(MCO_USERS_KEY)); return Array.isArray(u) && u.length ? u : MCO_DEFAULT_USERS.slice(); }
+      catch (_) { return MCO_DEFAULT_USERS.slice(); }
+    }
+    function mcoSaveUsers(users) { localStorage.setItem(MCO_USERS_KEY, JSON.stringify(users)); }
+    function mcoSetUserUI(user) {
+      mcoCurrentUser = user;
+      document.getElementById('mco-login').style.display = 'none';
+      document.getElementById('mco-app').style.display = 'flex';
+      document.getElementById('mco-current-user').textContent = `${user.username} · ${user.role}`;
+      document.getElementById('mco-users-btn').classList.toggle('hidden', user.role !== 'Admin');
+      document.body.classList.remove('overflow-hidden');
+      applyMcoRolePermissions();
+    }
+    function mcoLogin(username, password) {
+      const users = mcoGetUsers();
+      if (!localStorage.getItem(MCO_USERS_KEY)) mcoSaveUsers(users);
+      const found = users.find(u => u.username.toLowerCase() === username.trim().toLowerCase() && u.password === password && u.active !== false);
+      if (!found) { document.getElementById('mco-login-error').classList.remove('hidden'); return false; }
+      const session = { username: found.username, role: found.role, loginAt: new Date().toISOString() };
+      sessionStorage.setItem(MCO_SESSION_KEY, JSON.stringify(session));
+      document.getElementById('mco-login-error').classList.add('hidden');
+      mcoSetUserUI(session);
+      return true;
+    }
+    function mcoLogout() {
+      sessionStorage.removeItem(MCO_SESSION_KEY);
+      mcoCurrentUser = null;
+      document.getElementById('mco-app').style.display = 'none';
+      document.getElementById('mco-login').style.display = 'flex';
+      document.getElementById('mco-login-pass').value = '';
+    }
+    function applyMcoRolePermissions() {
+      if (!mcoCurrentUser) return;
+      const role = mcoCurrentUser.role;
+      const allowed = {
+        Admin: ['dashboard','dealers','products','orders','visits'],
+        Manager: ['dashboard','dealers','products','orders','visits'],
+        Sales: ['dashboard','dealers','products','orders','visits'],
+        Viewer: ['dashboard','dealers','products','orders','visits']
+      }[role] || ['dashboard'];
+      document.querySelectorAll('.nav-btn,.mobile-nav').forEach(btn => {
+        const tab = (btn.id || '').replace(/^mnav-/, '').replace(/^nav-/, '');
+        btn.style.display = allowed.includes(tab) ? '' : 'none';
+      });
+    }
+    // Prevent data-changing actions according to role. Viewer is read-only; Sales cannot alter product master/settings.
+    document.addEventListener('click', function(e) {
+      if (!mcoCurrentUser) return;
+      const el = e.target.closest('button,[role="button"]');
+      if (!el) return;
+      const action = (el.getAttribute('onclick') || '').toLowerCase();
+      const mutation = /(save|delete|remove|adddealer|editdealer|addproduct|editproduct|saveproduct|saveorder|submitorder|savevisit|importfromexcel|importjsonbackup|resetSampleData|openSheetSettingsModal)/i.test(action);
+      const role = mcoCurrentUser.role;
+      const productMutation = /(addproduct|editproduct|saveproduct|deleteproduct)/i.test(action);
+      if ((role === 'Viewer' && mutation) || (role === 'Sales' && (productMutation || /resetSampleData|openSheetSettingsModal|importfromexcel|importjsonbackup/i.test(action)))) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        alert(role === 'Viewer' ? 'គណនី Viewer អាចមើលទិន្នន័យបានតែប៉ុណ្ណោះ។' : 'គណនី Sales មិនមានសិទ្ធិកែប្រែ Product Master ឬ System Settings ទេ។');
+      }
+    }, true);
+    function manageMcoUsers() {
+      if (!mcoCurrentUser || mcoCurrentUser.role !== 'Admin') { alert('មានតែ Admin ប៉ុណ្ណោះដែលអាចគ្រប់គ្រង User បាន។'); return; }
+      const users = mcoGetUsers();
+      const summary = users.map((u,i) => `${i+1}. ${u.username} (${u.role}) ${u.active === false ? '[Disabled]' : ''}`).join('\n');
+      const choice = prompt('USER MANAGEMENT\n'+summary+'\n\nបញ្ចូល A ដើម្បីបន្ថែម User, D ដើម្បីលុប User, ឬ C ដើម្បីប្ដូរ Password:');
+      if (!choice) return;
+      const action = choice.trim().toUpperCase();
+      if (action === 'A') {
+        const username = prompt('Username ថ្មី:'); if (!username) return;
+        if (users.some(u => u.username.toLowerCase() === username.trim().toLowerCase())) { alert('Username នេះមានរួចហើយ។'); return; }
+        const password = prompt('Password ថ្មី (យ៉ាងតិច 6 តួ):'); if (!password || password.length < 6) { alert('Password ត្រូវមានយ៉ាងតិច 6 តួ។'); return; }
+        const role = prompt('Role: Admin, Manager, Sales, Viewer','Sales');
+        if (!['Admin','Manager','Sales','Viewer'].includes(role)) { alert('Role មិនត្រឹមត្រូវ។'); return; }
+        users.push({ username: username.trim(), password, role, active: true }); mcoSaveUsers(users); alert('បង្កើត User បានជោគជ័យ។');
+      } else if (action === 'D') {
+        const username = prompt('Username ដែលត្រូវលុប:'); if (!username || username.toLowerCase() === mcoCurrentUser.username.toLowerCase()) return;
+        const next = users.filter(u => u.username.toLowerCase() !== username.trim().toLowerCase());
+        if (next.length === users.length) { alert('រកមិនឃើញ User។'); return; }
+        if (!next.some(u => u.role === 'Admin' && u.active !== false)) { alert('ត្រូវរក្សា Admin យ៉ាងតិចម្នាក់។'); return; }
+        mcoSaveUsers(next); alert('លុប User បានជោគជ័យ។');
+      } else if (action === 'C') {
+        const username = prompt('Username ដែលត្រូវប្ដូរ Password:'); if (!username) return;
+        const target = users.find(u => u.username.toLowerCase() === username.trim().toLowerCase()); if (!target) { alert('រកមិនឃើញ User។'); return; }
+        const password = prompt('Password ថ្មី (យ៉ាងតិច 6 តួ):'); if (!password || password.length < 6) { alert('Password ត្រូវមានយ៉ាងតិច 6 តួ។'); return; }
+        target.password = password; mcoSaveUsers(users); alert('ប្ដូរ Password បានជោគជ័យ។');
+      }
+    }
+    document.getElementById('mco-login-form').addEventListener('submit', function(e) {
+      e.preventDefault(); mcoLogin(document.getElementById('mco-login-user').value, document.getElementById('mco-login-pass').value);
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
+      const savedSession = sessionStorage.getItem(MCO_SESSION_KEY);
+      if (savedSession) { try { const sess = JSON.parse(savedSession); const valid = mcoGetUsers().find(u => u.username === sess.username && u.role === sess.role && u.active !== false); if (valid) mcoSetUserUI(sess); else sessionStorage.removeItem(MCO_SESSION_KEY); } catch (_) { sessionStorage.removeItem(MCO_SESSION_KEY); } }
       applyTheme(localStorage.getItem(THEME_KEY) || 'light');
       lucide.createIcons();
       renderAll();
